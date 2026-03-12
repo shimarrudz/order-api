@@ -1472,15 +1472,16 @@ No `DlqConsumer.java`, você pode acessar esse cabeçalho via `message.getMessag
 
 Depois de fazer tudo funcionar, aqui estão algumas ideias para aprofundar ainda mais o aprendizado:
 
-| Evolução | O que aprender |
-|---|---|
-| Adicionar banco de dados (PostgreSQL) | Persistir o estado dos pedidos e atualizar de `QUEUED` para `PROCESSED` ou `FAILED` |
+| Evolução                                              | O que aprender                                                                           |
+|-------------------------------------------------------|------------------------------------------------------------------------------------------|
+| Adicionar banco de dados (PostgreSQL)                 | Persistir o estado dos pedidos e atualizar de `QUEUED` para `PROCESSED` ou `FAILED`      |
 | Implementar múltiplas instâncias do `order-processor` | Observar como o RabbitMQ distribui as mensagens entre consumidores (competing consumers) |
-| Criar uma fila de prioridade | Pedidos VIP processados antes dos normais com `x-max-priority` |
-| Adicionar uma fila de notificações separada | Separar o processamento de pagamento da notificação em filas independentes |
-| Implementar o padrão Saga | Coordenar transações distribuídas entre múltiplos serviços via mensagens |
-| Usar o Spring Retry com `@Retryable` | Alternativa ao retry configurado no listener, com mais flexibilidade |
-| Monitorar com Prometheus + Grafana | Criar dashboards de métricas de filas (mensagens por segundo, tamanho da fila, etc.) |
+| Criar uma fila de prioridade                          | Pedidos VIP processados antes dos normais com `x-max-priority`                           |
+| Adicionar uma fila de notificações separada           | Separar o processamento de pagamento da notificação em filas independentes               |
+| Implementar o padrão Saga                             | Coordenar transações distribuídas entre múltiplos serviços via mensagens                 |
+| Usar o Spring Retry com `@Retryable`                  | Alternativa ao retry configurado no listener, com mais flexibilidade                     |
+| Monitorar com Prometheus + Grafana                    | Criar dashboards de métricas de filas (mensagens por segundo, tamanho da fila, etc.)     |
+| Criar Workers                                         | Entender o conceito de e necessidade de workers                                          |
 
 ---
 

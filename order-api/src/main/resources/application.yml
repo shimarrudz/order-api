@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: order-api
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin123
+    virtual-host: /
+
+# Configurações customizadas das filas (você vai referenciar essas chaves no código)
+rabbitmq:
+  exchange:
+    orders: orders.exchange
+  queue:
+    orders: orders.queue
+  routing-key:
+    orders: orders.routing-key
